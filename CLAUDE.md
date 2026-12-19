@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-A legal-documents assistant in early scaffold stage: a fresh Laravel 13 app (PHP ^8.3, Vite 8 + Tailwind 4) in `src/`, run via Docker Compose from the repo root. Only the default skeleton exists so far (one `welcome` route, default `User` model, default users/cache/jobs migrations). The database image is `pgvector/pgvector`, suggesting embeddings/vector search is planned.
+A legal-documents assistant in early scaffold stage: a fresh Laravel 13 app (PHP ^8.3) in `src/`, run via Docker Compose from the repo root. Only the default skeleton exists so far (one `welcome` route, default `User` model, default users/cache/jobs migrations). The database image is `pgvector/pgvector`, suggesting embeddings/vector search is planned.
 
 ## Layout
 
 - Repo root: `docker-compose.yaml`, `docker/` (PHP-FPM and nginx config), `.docker-data/postgres` (DB volume, don't edit).
-- `src/`: the Laravel app. All artisan/composer/npm commands run from `src/`.
+- `src/`: the Laravel app. All artisan/composer commands run from `src/`.
 
 ## Environment
 
@@ -17,7 +17,7 @@ Docker Compose services (project name `legal-docs`): `db` (Postgres 17 + pgvecto
 
 ```sh
 docker compose up -d
-docker compose exec php composer setup        # install, key:generate, migrate, npm install + build
+docker compose exec php composer install
 docker compose exec php php artisan migrate
 ```
 
@@ -25,8 +25,7 @@ docker compose exec php php artisan migrate
 
 ## Commands (from `src/`)
 
-- Dev (server, queue, vite via `artisan dev`): `composer dev`
-- Frontend: `npm run dev` / `npm run build`
+- Dev server: `composer dev`
 - Tests: `composer test` (clears config, runs `php artisan test`)
 - Single test: `php artisan test --filter=ExampleTest` or `php artisan test tests/Feature/ExampleTest.php`
 - Lint/format: `vendor/bin/pint` (add `--test` to check only)
