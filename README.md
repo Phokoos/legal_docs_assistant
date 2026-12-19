@@ -31,12 +31,17 @@
 Потрібен лише Docker.
 
 ```sh
-docker compose up -d
+cp src/.env.example src/.env        # потім додай свій ANTHROPIC_API_KEY
+docker compose up -d --build
 docker compose exec php composer install
-docker compose exec php cp -n .env.example .env
 docker compose exec php php artisan key:generate
 docker compose exec php php artisan migrate
+docker compose exec php php artisan claude:ask
 ```
+
+У `src/.env` впиши свій ключ у рядок `ANTHROPIC_API_KEY=`.
+
+Остання команда, `claude:ask`, надсилає тестовий запит до Claude через SDK, виводить відповідь і записує виклик (модель, токени, час) у таблицю `llm_calls`.
 
 Застосунок буде на http://localhost:9999.
 
