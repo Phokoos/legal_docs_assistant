@@ -31,6 +31,11 @@ class ContractSchema
                 'format' => 'date',
                 'description' => 'Date of the contract (YYYY-MM-DD). Null if it is blank or not stated.',
             ],
+            'expiration_date' => [
+                'type' => ['string', 'null'],
+                'format' => 'date',
+                'description' => 'Last day of the initial term (YYYY-MM-DD), ignoring renewals. Fill it only if the contract states it or it follows from dates the contract states. Null if it depends on an unstated date or an event, or the contract has no fixed end.',
+            ],
             'term' => $nullableString('Duration of the contract, briefly, as the contract words it.'),
             'governing_law' => $nullableString('Jurisdiction whose law governs the contract.'),
             'auto_renewal' => [
@@ -51,6 +56,7 @@ class ContractSchema
             'parties.*.name' => ['required', 'string', 'max:255'],
             'parties.*.role' => ['present', 'nullable', 'string', 'max:255'],
             'agreement_date' => ['present', 'nullable', 'date_format:Y-m-d'],
+            'expiration_date' => ['present', 'nullable', 'date_format:Y-m-d'],
             'term' => ['present', 'nullable', 'string', 'max:1000'],
             'governing_law' => ['present', 'nullable', 'string', 'max:255'],
             'auto_renewal' => ['present', 'nullable', 'boolean:strict'],

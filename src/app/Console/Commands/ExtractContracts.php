@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Throwable;
 
-#[Signature('contracts:extract {dir=storage/app/private/cuad : Folder with .txt contracts}')]
+#[Signature('contracts:extract {dir=storage/app/private/cuad : Folder with .txt contracts} {--fresh : Extract again even if already done}')]
 #[Description('Extract contract metadata with Claude and save it to the documents table')]
 class ExtractContracts extends Command
 {
@@ -42,7 +42,7 @@ class ExtractContracts extends Command
                 ],
             );
 
-            if ($document->status === DocumentStatus::Done) {
+            if ($document->status === DocumentStatus::Done && ! $this->option('fresh')) {
                 $rows[] = [basename($file), 'skipped (already done)'];
 
                 continue;

@@ -20,7 +20,7 @@ class ContractExtractor
     public function __construct(private Client $client) {}
 
     /**
-     * @return array{parties: list<array{name: string, role: ?string}>, agreement_date: ?string, term: ?string, governing_law: ?string, auto_renewal: ?bool}
+     * @return array{parties: list<array{name: string, role: ?string}>, agreement_date: ?string, expiration_date: ?string, term: ?string, governing_law: ?string, auto_renewal: ?bool}
      *
      * @throws InvalidExtractionException when the answer is still invalid after one retry
      */

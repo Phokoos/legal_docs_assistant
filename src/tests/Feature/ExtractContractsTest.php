@@ -21,6 +21,7 @@ class ExtractContractsTest extends TestCase
     private const VALID = [
         'parties' => [['name' => 'Acme Inc.', 'role' => 'Supplier'], ['name' => 'Beta LLC', 'role' => null]],
         'agreement_date' => '2020-01-15',
+        'expiration_date' => '2023-01-14',
         'term' => '3 years',
         'governing_law' => 'New York',
         'auto_renewal' => null,
